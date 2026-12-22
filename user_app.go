@@ -207,6 +207,9 @@ func (ledger *LedgerCosmos) getAddressPubKeySECP256K1(bip32Path []uint32, hrp st
 // Valid characters are in the ASCII range [33, 126] and must be lowercase (no uppercase A-Z).
 // https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki
 func validateHRP(hrp string) error {
+	if len(hrp) == 0 {
+		return ErrInvalidHRPCharacter
+	}
 	for _, b := range []byte(hrp) {
 		if b < minHRPByte || b > maxHRPByte {
 			return ErrInvalidHRPCharacter
